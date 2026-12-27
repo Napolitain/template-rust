@@ -18,6 +18,9 @@ jobs:
 
             - uses: Swatinem/rust-cache@v2.9.2
 
+            - name: Install libseccomp for all-feature checks
+              run: sudo apt-get update && sudo apt-get install -y libseccomp-dev pkg-config
+
             - uses: taiki-e/install-action@v2.87.22
               with:
                   tool: cargo-mutants

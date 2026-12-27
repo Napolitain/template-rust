@@ -27,7 +27,7 @@
                             pkgs.cargo-llvm-cov
                             pkgs.cargo-mutants
                             pkgs.pkg-config
-                        ];
+                        ] ++ pkgs.lib.optionals pkgs.stdenv.hostPlatform.isLinux [ pkgs.libseccomp ];
                     };
                 }
             );

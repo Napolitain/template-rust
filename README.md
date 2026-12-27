@@ -30,6 +30,41 @@ Opinionated defaults:
 - `-C target-cpu=native` for all builds (`.cargo/config.toml`).
 - Release profile: fat LTO, 1 codegen unit, stripped, `panic = "abort"`.
 
+## Linux permissions
+
+The greeting CLI uses inherited stdout. By default it asks Landlock to deny new
+file access, program execution and supported network operations. Seccomp is
+opt-in.
+
+Edit [the policy](src/security.rs) or remove the security module declaration and
+call in [main](src/main.rs). The
+[Landlock maintainers’ safe crate](https://docs.rs/landlock/0.4.8/landlock/)
+handles ABI negotiation through v10. The library never applies a policy. Only the
+PGO training build permits profile writes.
+
+Missing kernel support leaves the program running. Set
+`TEMPLATE_SECURITY_DIAGNOSTICS=1` for status on stderr. Review
+[remaining access](docs/security.html#permissions) and update the permission tests
+as features change.
+
+```sh
+cargo build --locked --release
+TEMPLATE_SECURITY_DIAGNOSTICS=1 target/release/template
+```
+
+Opting in to seccomp requires the system libseccomp development files
+(`libseccomp-dev` on Ubuntu) and the library at runtime. Linux hooks test all
+features, so install these files and `pkg-config` for development. The optional
+Nix shell includes both.
+
+```sh
+# Optional seccomp build
+cargo build --locked --release --features seccomp
+```
+
+`Cargo.lock` keeps `thiserror` at 2.0.18, the last version using the same `syn`
+major as `enumflags2_derive`. Check the duplicate-version lint when refreshing it.
+
 ## Optional Nix shell
 
 Installing the tools directly on NixOS (or another OS) remains supported. The

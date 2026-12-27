@@ -45,7 +45,7 @@ data=$(mktemp -d "$root/target/pgo-data/run.XXXXXX")
     printf '\n'
 } > "$data/inputs.txt"
 mkdir -p "$data/raw"
-build pgo-generate "-Cprofile-generate=$data/raw"
+APP_WRITE_PROFILES=1 build pgo-generate "-Cprofile-generate=$data/raw"
 "$@" "$root/target/pgo-generate/$host/release/$binary"
 "$profdata" merge "$data/raw" -o "$data/merged.profdata"
 # A fresh profile path invalidates Cargo's cached profile-use compilation.
