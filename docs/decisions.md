@@ -21,6 +21,7 @@ says when to add a row and when to ask the user first.
 | D-014 | 2026-12-27 | Enable Landlock by default in native Linux applications. Keep seccomp opt-in. | Landlock is simple, powerful and stable. Seccomp is harder to maintain and less useful for these applications. | `high` |
 | D-015 | 2026-12-27 | Prefer the project's own language for startup restrictions. | Keep the implementation simple for developers to understand and change. | `low` |
 | D-016 | 2026-12-27 | Use the Landlock maintainers’ safe Rust crate after checking ABI support, as an exception to direct syscalls. | Keep the implementation native to Rust and preserve the unsafe-code prohibition. | `medium` |
+| D-017 | 2026-12-29 | Always explain the standard and domain-specific vocabulary relevant to the work. | Learn the accepted terms so I can search for them, discuss the work and understand it. | `high` |
 
 These first rows come from the template. They apply to projects created from it until
 the user changes them.
